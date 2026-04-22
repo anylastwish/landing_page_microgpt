@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+:root {
+  --font-inter: "Inter", sans-serif;
+  --bg-base: #050505;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* We handle scroll ourselves */
+}
+
+body {
+  background: var(--bg-base);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-inter), "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Disable text selection on canvas experience */
+canvas {
+  user-select: none;
+  -webkit-user-select: none;
+  display: block;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Cinematic Text Animation Keyframes ─────────────────────────────────── */
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeDownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-32px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes blurReveal {
+  from {
+    opacity: 0;
+    filter: blur(20px);
+    letter-spacing: 0.2em;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    letter-spacing: inherit;
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes scaleReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.15; transform: scale(1.8); }
+  50%       { opacity: 0.35; transform: scale(2.2); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ─── Overlay Utility Classes ────────────────────────────────────────────── */
+
+.text-animate-up {
+  animation: fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.text-animate-down {
+  animation: fadeDownIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.text-animate-blur {
+  animation: blurReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.text-animate-left {
+  animation: slideFromLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.text-animate-right {
+  animation: slideFromRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.text-animate-scale {
+  animation: scaleReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Gradient text shimmer */
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.6) 0%,
+    rgba(255,255,255,1) 40%,
+    rgba(255,255,255,0.6) 80%,
+    rgba(255,255,255,1) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Glow pulse for final μGPT reveal */
+.glow-pulse {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* ─── CTA Gradient Border Button ─────────────────────────────────────────── */
+
+@keyframes gradientSpin {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.cta-container {
+  position: relative;
+  padding: 3px;
+  background: linear-gradient(90deg, #03a9f4, #f441a5, #03a9f4);
+  background-size: 200% auto;
+  border-radius: 0.9em;
+  transition: all 0.4s ease;
+  display: inline-block;
+}
+
+.cta-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 0.9em;
+  z-index: -10;
+  filter: blur(0);
+  transition: filter 0.4s ease;
+}
+
+.cta-container:hover {
+  animation: gradientSpin 1.5s linear infinite;
+}
+
+.cta-container:hover::before {
+  background: linear-gradient(90deg, #03a9f4, #f441a5, #03a9f4);
+  background-size: 200% auto;
+  animation: gradientSpin 1.5s linear infinite;
+  filter: blur(1.2em);
+}
+
+.cta-container:active::before {
+  filter: blur(0.2em);
+}
+
+.cta-btn {
+  font-size: 18px;
+  padding: 6px 14px;
+  border-radius: 0.5em;
+  border: none;
+  background-color: #000;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 2px 2px 3px #000000b4;
+  display: block;
+}
+
+/* ─── Archivo Black CSS variable ─────────────────────────────────────────── */
+:root {
+  --font-archivo-black: "Archivo Black", "Arial Black", sans-serif;
+}
+
+/* ─── Hamburger Menu ─────────────────────────────────────────────────────── */
+.hamburger {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburger input {
+  display: none;
+}
+
+.hamburger svg {
+  height: 3em;
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.line {
+  fill: none;
+  stroke: white; /* Updated to white */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+    stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.line-top-bottom {
+  stroke-dasharray: 12 63;
+}
+
+.hamburger input:checked + svg {
+  transform: rotate(-45deg);
+}
+
+.hamburger input:checked + svg .line-top-bottom {
+  stroke-dasharray: 20 300;
+  stroke-dashoffset: -32.42;
+}
