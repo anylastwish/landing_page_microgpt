@@ -5,7 +5,7 @@ import "@/app/globals.css"; // Ensure globals are loaded, but we'll use inline s
 
 export default function ConfigureButton() {
   return (
-    <Link href="/login" style={{ textDecoration: 'none', pointerEvents: 'auto', position: 'relative', zIndex: 50 }}>
+    <Link href="https://micro-gpt-frontend.vercel.app/" style={{ textDecoration: 'none', pointerEvents: 'auto', position: 'relative', zIndex: 50 }}>
       <div className="cta-container">
         <button className="cta-btn" style={{ fontFamily: 'var(--font-inter)' }}>
           Let&apos;s Configure
